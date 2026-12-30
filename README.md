@@ -8,7 +8,7 @@
 
 Guía para limpiar un teléfono Android (sacar apps preinstaladas que no usás) con **ADB**, desde una computadora. **No necesita root** y se puede revertir.
 
-La lista de paquetes de abajo se aplicó en un Samsung Galaxy S21 FE. En otros modelos los nombres cambian: revisá qué tenés instalado antes de sacar nada.
+Las listas de abajo se aplicaron en un Samsung Galaxy S21 FE y en un moto g 2025 (Android 16). En otros modelos los nombres cambian: revisá qué tenés instalado antes de sacar nada.
 
 ### 1. Preparar el teléfono
 
@@ -81,11 +81,40 @@ Un restablecimiento de fábrica también devuelve todo (pero borra tus datos).
 | Enlace a Windows | `com.microsoft.appmanager` `com.samsung.android.mdx` `com.samsung.android.mdx.kit` | Conectar el teléfono con una PC Windows |
 | Varios | `com.samsung.android.wallpaper.live` `com.samsung.android.dynamiclock` `com.samsung.android.app.watchmanagerstub` `com.google.android.feedback` | Fondos animados, fondo de bloqueo rotativo, instalador de la app para relojes Galaxy, envío de comentarios a Google |
 
+### Qué se puede sacar (Motorola, moto g 2025)
+
+| App | Paquete | Qué perdés |
+|---|---|---|
+| Glance | `com.glance.lockscreenM` | Contenido y publicidad en la pantalla de bloqueo |
+| Digital Turbine | `com.dti.motorola` | Instalación de apps promocionadas |
+| Facebook preinstalado | `com.facebook.appmanager` `com.facebook.services` `com.facebook.system` | Actualizaciones de Facebook por fuera de Play Store |
+| Servicios de Verizon | `com.verizon.mips.services` | Funciones de la operadora Verizon (no lo saques si la usás) |
+| Avisos de Motorola | `com.motorola.ccc.notification` | Notificaciones de Motorola |
+| Google TV | `com.google.android.videos` | La app para ver y alquilar películas |
+| Ayuda de Motorola | `com.motorola.genie` | La app de ayuda y soporte |
+| Moto Gametime | `com.motorola.gamemode` | El modo juego |
+| Espacios | `com.motorola.spaces` | La función Espacios de Motorola |
+
 ### Ajustes que también ayudan (sin desinstalar nada)
 
 - Desactivar **RAM Plus**.
 - Desactivar los **paneles Edge**.
 - Restringir el uso en segundo plano de las apps pesadas (redes sociales, streaming). Ojo: pueden demorar las notificaciones.
+
+### Animaciones, caché y optimización
+
+Animaciones al doble de velocidad, caché limpia, apps optimizadas y reinicio. La optimización puede tardar unos 20 minutos: no está colgado.
+
+```bash
+adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5
+adb shell pm trim-caches 999G
+adb shell pm bg-dexopt-job
+adb reboot
+```
+
+Para volver las animaciones a lo normal, repetí los dos primeros comandos con `1.0` y para el tercero usá `adb shell settings delete global animator_duration_scale`.
 
 ### Cuidado
 
@@ -100,7 +129,7 @@ Un restablecimiento de fábrica también devuelve todo (pero borra tus datos).
 
 A guide to cleaning up an Android phone (removing preinstalled apps you don't use) with **ADB**, from a computer. **No root needed**, and it can be undone.
 
-The package list below was applied to a Samsung Galaxy S21 FE. Names differ on other models: check what you have installed before removing anything.
+The lists below were applied to a Samsung Galaxy S21 FE and a moto g 2025 (Android 16). Names differ on other models: check what you have installed before removing anything.
 
 ### 1. Set up the phone
 
@@ -173,11 +202,40 @@ A factory reset also brings everything back (but erases your data).
 | Link to Windows | `com.microsoft.appmanager` `com.samsung.android.mdx` `com.samsung.android.mdx.kit` | Connecting the phone to a Windows PC |
 | Misc | `com.samsung.android.wallpaper.live` `com.samsung.android.dynamiclock` `com.samsung.android.app.watchmanagerstub` `com.google.android.feedback` | Live wallpapers, rotating lock screen, the Galaxy watch app installer, Google feedback |
 
+### What can be removed (Motorola, moto g 2025)
+
+| App | Package | What you lose |
+|---|---|---|
+| Glance | `com.glance.lockscreenM` | Lock screen content and ads |
+| Digital Turbine | `com.dti.motorola` | Installation of promoted apps |
+| Preinstalled Facebook | `com.facebook.appmanager` `com.facebook.services` `com.facebook.system` | Facebook updates outside the Play Store |
+| Verizon services | `com.verizon.mips.services` | Verizon carrier features (keep it if Verizon is your carrier) |
+| Motorola notices | `com.motorola.ccc.notification` | Motorola notifications |
+| Google TV | `com.google.android.videos` | The app to watch and rent movies |
+| Motorola help | `com.motorola.genie` | The help and support app |
+| Moto Gametime | `com.motorola.gamemode` | Game mode |
+| Spaces | `com.motorola.spaces` | Motorola's Spaces feature |
+
 ### Settings that also help (nothing uninstalled)
 
 - Turn off **RAM Plus**.
 - Turn off **Edge panels**.
 - Restrict background use for heavy apps (social media, streaming). Note: notifications may be delayed.
+
+### Animations, cache and optimization
+
+Animations twice as fast, cache cleared, apps optimized and a reboot. Optimization can take about 20 minutes: it isn't frozen.
+
+```bash
+adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5
+adb shell pm trim-caches 999G
+adb shell pm bg-dexopt-job
+adb reboot
+```
+
+To restore normal animations, run the first two commands again with `1.0`, and for the third use `adb shell settings delete global animator_duration_scale`.
 
 ### Be careful
 
