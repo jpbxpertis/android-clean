@@ -1,0 +1,6 @@
+limpieza/
+seleccion*.txt
+notas.json
+registro-*.json
+__pycache__/
+.DS_Store

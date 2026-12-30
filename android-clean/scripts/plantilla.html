@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elegir apps</title><style>
+:root{--bg:#f5f6f4;--sf:#fff;--tx:#1b2420;--mu:#5d6a64;--ln:#d9dfdb;--ac:#0b6b57;--rd:#b3261e;--rb:#fdeceb;--am:#7a5200;--ab:#fff3d9}
+@media(prefers-color-scheme:dark){:root{--bg:#121715;--sf:#1b221f;--tx:#e8eeea;--mu:#9daaa4;--ln:#303a35;--ac:#5cc9ae;--rd:#ff9d94;--rb:#3a1f1d;--am:#f0c46a;--ab:#352a12}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 18px 130px}h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:30px 0 8px}p{margin:0 0 10px;max-width:72ch}.mu{color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}input[type=search],select,button{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;min-height:40px}input[type=search]{flex:1 1 200px}button{cursor:pointer}button.pr{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.r{display:grid;grid-template-columns:1fr 80px 96px 190px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln)}.r:first-child{border-top:0}.r.off{background:var(--rb)}.r.off .nm{text-decoration:line-through}
+.r input{width:20px;height:20px;accent-color:var(--ac)}.nm{font-weight:600}.sm{font-size:13px;color:var(--mu);overflow-wrap:anywhere}.num{text-align:right;font-variant-numeric:tabular-nums}
+.tg{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;margin-left:6px}.tg.s{background:var(--rb);color:var(--rd)}.tg.c{background:var(--ab);color:var(--am)}.st{font-weight:600;color:var(--ac);text-align:right}.off .st{color:var(--rd)}
+.aj label{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--ln);cursor:pointer}.aj label:first-child{border-top:0}.aj input{width:20px;height:20px;flex:none;accent-color:var(--ac)}
+footer{position:fixed;inset:auto 0 0;background:var(--sf);border-top:1px solid var(--ln);padding:12px 18px}footer div{max-width:944px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+@media(max-width:640px){.r{grid-template-columns:1fr 70px}.r .us{display:none}.r .bt{grid-column:1/-1}}
+.bt{display:flex;gap:6px}.bt button{flex:1;padding:6px 8px;font-weight:600}.bt .q[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}.bt .b[aria-pressed=true]{background:var(--rd);border-color:var(--rd);color:var(--bg)}</style></head><body><main>
+<h1 id="tit"></h1>
+<p><b>En cada app tocá el botón Queda o el botón Borrar.</b> Lo que dejes sin elegir no se borra.</p>
+<p class="mu" id="info"></p>
+<div class="bar"><input type="search" id="q" placeholder="Buscar app" aria-label="Buscar app"><select id="cat" aria-label="Filtrar"><option value="">Todas</option><option value="n">Sin elegir</option><option value="b">Marcadas Borrar</option><option value="q">Marcadas Queda</option><option value="s">Sugeridas o con poco uso</option></select><select id="ord" aria-label="Ordenar"><option value="t">Más pesadas primero</option><option value="u">Menos usadas primero</option><option value="r">Más RAM primero</option><option value="n">Por nombre</option></select></div>
+<div class="bar"><button id="sug">Marcar Borrar en las sugeridas sin elegir</button><button id="rst">Empezar de nuevo</button></div>
+<h2>Apps instaladas</h2><p class="mu">Si elegís Borrar, se van con sus datos. Hacé antes un backup de lo que importe.</p><div class="li" id="u"></div>
+<h2>Apps de fábrica que se pueden sacar</h2><p class="mu">Se quitan solo para este usuario y en general se pueden restaurar. El resto del sistema no aparece porque no conviene tocarlo.</p><div class="li" id="s"></div>
+<h2>Otros ajustes</h2><p class="mu">Tildado = se hace.</p><div class="li aj" id="aj"></div>
+<h2>Se van a borrar</h2><p id="fin"></p></main>
+<footer><div><span id="res" aria-live="polite"></span><button class="pr" id="dl">Descargar txt</button></div></footer>
+<script>
+const X=__DATOS__;
+const $=i=>document.getElementById(i),K='limpieza-'+X.id+'-'+X.fecha,V=X.apps;
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=d=>d.split('-').reverse().join('/');
+let e={},aj=new Set(Object.keys(X.ajustes));
+try{const x=JSON.parse(localStorage.getItem(K));if(x){e=x.e;aj=new Set(x.a)}}catch(_){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({e,a:[...aj]}))}catch(_){}};
+const mb=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' GB':n<1?'<1 MB':n+' MB';
+const fe=o=>o.ult?f(o.ult):X.conuso?'Sin uso':'Sin datos';
+const tag=o=>({sugerida:'<span class="tg s">Sugerida para sacar</span>',cuidado:'<span class="tg c">Revisar antes</span>',pocouso:'<span class="tg c">Poco uso</span>'})[o.f]||'';
+$('tit').textContent='Limpieza de '+X.modelo;
+$('info').textContent=`Android ${X.android}. Datos leídos el ${f(X.fecha)}. RAM: ${X.ram_mb} MB, disponibles ${X.ram_libre_mb} MB. Disco libre: ${X.disco_libre_gb??'?'} GB. `+(X.conuso?`“Sin uso” significa que no hay registro de que se haya abierto${X.desde?' desde el '+X.desde:''}.`:'Este teléfono no informó el uso de las apps.');
+function draw(){const q=$('q').value.toLowerCase(),c=$('cat').value,r=$('ord').value;
+const ok=o=>!c||(c=='n'?!e[o.p]:c=='s'?o.f=='sugerida'||o.f=='pocouso':e[o.p]==c);
+const l=V.filter(o=>(o.n+o.p).toLowerCase().includes(q)&&ok(o)).sort((a,b)=>r=='n'?a.n.localeCompare(b.n):r=='r'?b.ram-a.ram:r=='u'?a.ult.localeCompare(b.ult)||b.mb-a.mb:b.mb-a.mb);
+for(const k of 'us')$(k).innerHTML=l.filter(o=>o.k==k).map(o=>`<div class="r ${e[o.p]=='b'?'off':''}" data-p="${E(o.p)}"><span><span class="nm">${E(o.n)}</span>${tag(o)}<br><span class="sm">${o.t?E(o.t)+' ':''}${o.ram?'Usa '+o.ram+' MB de RAM ahora. ':''}${o.min>=60?'Usada '+Math.floor(o.min/60)+' h. ':''}${o.n==o.p?'':E(o.p)}</span></span><span class="num">${mb(o.mb)}</span><span class="num sm us">${fe(o)}</span><span class="bt"><button class="q" data-v="q" aria-pressed="${e[o.p]=='q'}" aria-label="Queda ${E(o.n)}">Queda</button><button class="b" data-v="b" aria-pressed="${e[o.p]=='b'}" aria-label="Borrar ${E(o.n)}">Borrar</button></span></div>`).join('')||'<p class="mu" style="padding:14px;margin:0">Ninguna app coincide.</p>';sum()}
+function sum(){const b=V.filter(o=>e[o.p]=='b'),n=V.filter(o=>!e[o.p]).length;$('res').innerHTML=`<b>Borrar: ${b.length}</b> (${b.length?mb(b.reduce((s,o)=>s+o.mb,0)):'0 MB'}) · Queda: ${V.length-b.length-n} · Sin elegir: ${n}`;$('fin').textContent=b.length?b.map(o=>o.n).join(', '):'Ninguna app por ahora.';save()}
+$('aj').innerHTML=Object.entries(X.ajustes).map(([k,t])=>`<label><input type="checkbox" data-a="${k}" ${aj.has(k)?'checked':''}><b>${E(t)}</b></label>`).join('');
+document.addEventListener('click',v=>{const t=v.target.closest('[data-v]');if(!t)return;const r=t.closest('.r'),p=r.dataset.p;if(e[p]==t.dataset.v)delete e[p];else e[p]=t.dataset.v;r.classList.toggle('off',e[p]=='b');r.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',e[p]==x.dataset.v));sum()});
+$('aj').addEventListener('change',v=>{const a=v.target.dataset.a;v.target.checked?aj.add(a):aj.delete(a);save()});
+$('q').oninput=$('cat').onchange=$('ord').onchange=draw;
+$('sug').onclick=()=>{V.forEach(o=>{if(o.f=='sugerida'&&!e[o.p])e[o.p]='b'});draw()};$('rst').onclick=()=>{e={};draw()};
+function txt(){const g=(t,s)=>V.filter(o=>(e[o.p]||'')==s).map(o=>`${t}\t${o.p}\t${o.n.replace(/\s+/g,' ')}`);return['# limpieza de android','# equipo='+X.id,...g('BORRAR','b'),...[...aj].map(a=>`AJUSTE\t${a}`),...g('QUEDA','q'),...g('SIN_ELEGIR','')].join('\n')+'\n'}
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'text/plain;charset=utf-8'}));a.download='seleccion.txt';document.body.append(a);a.click();a.remove()};
+draw();
+</script></body></html>

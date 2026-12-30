@@ -10,6 +10,46 @@ Guía para limpiar un teléfono Android (sacar apps preinstaladas que no usás) 
 
 Las listas de abajo se aplicaron en un Samsung Galaxy S21 FE y en un moto g 2025 (Android 16). En otros modelos los nombres cambian: revisá qué tenés instalado antes de sacar nada.
 
+### Opción automática: el programa
+
+Hace lo mismo que la guía manual, pero eligiendo en una página. Lee qué apps hay, cuánto se usan, cuánto pesan y cuánta RAM ocupan.
+
+Necesitás Python 3.8 o posterior (sin paquetes extra) y `adb`:
+
+- Windows: `winget install Google.PlatformTools`
+- macOS: `brew install --cask android-platform-tools`
+- Debian y Ubuntu: `sudo apt install adb`
+
+**1. Conectá y leé** (con la depuración activada, paso 1 de la guía). No cambia nada en el teléfono. En Windows usá `python` en lugar de `python3`.
+
+```bash
+git clone https://github.com/jpbxpertis/android-clean.git
+cd android-clean
+python3 android-clean/scripts/limpiar.py conectar
+python3 android-clean/scripts/limpiar.py leer
+```
+
+**2. Elegí.** Abrí `limpieza/elegir.html`, tocá **Queda** o **Borrar** en cada app y descargá `seleccion.txt`. Lo que no elijas no se borra.
+
+**3. Borrá.** Muestra la lista final y no hace nada hasta que escribas `BORRAR`.
+
+```bash
+python3 android-clean/scripts/limpiar.py borrar ~/Downloads/seleccion.txt
+```
+
+**4. Deshacer** las apps de fábrica y las animaciones:
+
+```bash
+python3 android-clean/scripts/limpiar.py restaurar
+```
+
+- Borrar una app de Play Store **borra sus datos y no se deshace**. Hacé antes un backup.
+- De fábrica solo ofrece lo que está en [el catálogo](android-clean/references/catalogo.json): Motorola, Facebook y Google. Las de Samsung todavía no; para esas usá la guía manual.
+- La carpeta `limpieza/` muestra qué apps usa una persona: no la publiques.
+- Probado con un `adb` simulado (`python3 -m unittest discover tests`, en Linux o macOS). El método se usó en un moto g 2025 con una versión anterior; esta versión no se probó en un teléfono real ni en Windows.
+
+**Como skill de Claude:** `cp -r android-clean ~/.claude/skills/` y pedile, por ejemplo, "este teléfono anda lento, ayudame a limpiarlo".
+
 ### 1. Preparar el teléfono
 
 1. *Ajustes → Acerca del teléfono → Información de software*: tocar 7 veces **Número de compilación**.
@@ -131,6 +171,46 @@ A guide to cleaning up an Android phone (removing preinstalled apps you don't us
 
 The lists below were applied to a Samsung Galaxy S21 FE and a moto g 2025 (Android 16). Names differ on other models: check what you have installed before removing anything.
 
+### Automatic option: the program
+
+Does the same as the manual guide, but you choose on a web page. It reads which apps are installed, how much they're used, their size and their RAM use. **The program's interface is in Spanish** (*Queda* = keep, *Borrar* = remove).
+
+You need Python 3.8 or later (no extra packages) and `adb`:
+
+- Windows: `winget install Google.PlatformTools`
+- macOS: `brew install --cask android-platform-tools`
+- Debian and Ubuntu: `sudo apt install adb`
+
+**1. Connect and read** (with debugging on, step 1 of the guide). Nothing changes on the phone. On Windows use `python` instead of `python3`.
+
+```bash
+git clone https://github.com/jpbxpertis/android-clean.git
+cd android-clean
+python3 android-clean/scripts/limpiar.py conectar
+python3 android-clean/scripts/limpiar.py leer
+```
+
+**2. Choose.** Open `limpieza/elegir.html`, tap **Queda** or **Borrar** on each app and download `seleccion.txt`. Anything you don't choose stays.
+
+**3. Remove.** It shows the final list and does nothing until you type `BORRAR`.
+
+```bash
+python3 android-clean/scripts/limpiar.py borrar ~/Downloads/seleccion.txt
+```
+
+**4. Undo** preinstalled apps and animations:
+
+```bash
+python3 android-clean/scripts/limpiar.py restaurar
+```
+
+- Removing a Play Store app **erases its data and can't be undone**. Back up first.
+- For preinstalled apps it only offers what's in [the catalog](android-clean/references/catalogo.json): Motorola, Facebook and Google. Not Samsung's yet; use the manual guide for those.
+- The `limpieza/` folder shows which apps a person uses: don't publish it.
+- Tested with a fake `adb` (`python3 -m unittest discover tests`, on Linux or macOS). The method was used on a moto g 2025 with an earlier version; this version hasn't been tried on a real phone or on Windows.
+
+**As a Claude skill:** `cp -r android-clean ~/.claude/skills/` and ask, for example, "this phone is slow, help me clean it up".
+
 ### 1. Set up the phone
 
 1. *Settings → About phone → Software information*: tap **Build number** 7 times.
@@ -243,3 +323,9 @@ To restore normal animations, run the first two commands again with `1.0`, and f
 - Remove one group at a time, reboot and test before going on.
 - When you're done, **turn USB debugging off**.
 - Use at your own risk.
+
+---
+
+## Licencia · License
+
+[MIT](LICENSE). Hecho por · Made by [Xpertis](https://xpertis.com.ar).

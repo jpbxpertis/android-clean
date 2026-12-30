@@ -1,0 +1,288 @@
+{
+ "com.whatsapp": {
+  "nombre": "WhatsApp",
+  "nota": "Sin backup se pierden los chats.",
+  "nivel": "cuidado"
+ },
+ "com.whatsapp.w4b": {
+  "nombre": "WhatsApp Business",
+  "nota": "Sin backup se pierden los chats.",
+  "nivel": "cuidado"
+ },
+ "org.telegram.messenger": {
+  "nombre": "Telegram"
+ },
+ "org.thoughtcrime.securesms": {
+  "nombre": "Signal",
+  "nota": "Sin backup se pierden los chats.",
+  "nivel": "cuidado"
+ },
+ "com.zhiliaoapp.musically": {
+  "nombre": "TikTok",
+  "nota": "Se pierden los borradores."
+ },
+ "com.facebook.katana": {
+  "nombre": "Facebook",
+  "nota": "Suele usar bastante RAM. Se puede entrar desde el navegador."
+ },
+ "com.facebook.orca": {
+  "nombre": "Messenger"
+ },
+ "com.instagram.android": {
+  "nombre": "Instagram",
+  "nota": "Se pierden los borradores."
+ },
+ "com.twitter.android": {
+  "nombre": "X"
+ },
+ "com.mercadolibre": {
+  "nombre": "Mercado Libre"
+ },
+ "com.mercadopago.wallet": {
+  "nombre": "Mercado Pago",
+  "nota": "Al reinstalar hay que volver a validar la identidad.",
+  "nivel": "cuidado"
+ },
+ "ar.com.santander.rio.mbanking": {
+  "nombre": "Santander",
+  "nota": "Al reinstalar hay que volver a activar el token.",
+  "nivel": "cuidado"
+ },
+ "ar.gob.argentinagobar": {
+  "nombre": "Mi Argentina",
+  "nota": "Documentos digitales.",
+  "nivel": "cuidado"
+ },
+ "ar.gob.afip.mobile.android.contribuyentes.mi_afip": {
+  "nombre": "Mi ARCA (ex AFIP)",
+  "nota": "Puede tener vinculado el token de clave fiscal.",
+  "nivel": "cuidado"
+ },
+ "com.google.android.apps.authenticator2": {
+  "nombre": "Google Authenticator",
+  "nota": "Exportar las cuentas antes o se pierde el acceso.",
+  "nivel": "cuidado"
+ },
+ "com.azure.authenticator": {
+  "nombre": "Microsoft Authenticator",
+  "nota": "Hacer backup antes o se pierde el acceso.",
+  "nivel": "cuidado"
+ },
+ "com.google.android.apps.walletnfcrel": {
+  "nombre": "Billetera de Google",
+  "nota": "Puede tener tarjetas o pases.",
+  "nivel": "cuidado"
+ },
+ "com.life360.android.safetymapd": {
+  "nombre": "Life360",
+  "nota": "Queda activa de fondo. La familia deja de ver la ubicación.",
+  "nivel": "cuidado"
+ },
+ "jp.co.omron.healthcare.omron_connect": {
+  "nombre": "OMRON connect",
+  "nota": "Confirmar que las mediciones estén sincronizadas.",
+  "nivel": "cuidado"
+ },
+ "com.antivirus": {
+  "nombre": "AVG AntiVirus",
+  "nota": "Queda activa de fondo. Revisar si hay una suscripción: borrar la app no la cancela.",
+  "nivel": "sugerida"
+ },
+ "com.avast.android.mobilesecurity": {
+  "nombre": "Avast Antivirus",
+  "nota": "Queda activa de fondo. Revisar si hay una suscripción: borrar la app no la cancela.",
+  "nivel": "sugerida"
+ },
+ "com.spotify.music": {
+  "nombre": "Spotify",
+  "nota": "Se pierden las descargas."
+ },
+ "com.netflix.mediaclient": {
+  "nombre": "Netflix",
+  "nota": "Se pierden las descargas."
+ },
+ "com.waze": {
+  "nombre": "Waze"
+ },
+ "com.openai.chatgpt": {
+  "nombre": "ChatGPT"
+ },
+ "com.anthropic.claude": {
+  "nombre": "Claude"
+ },
+ "com.canva.editor": {
+  "nombre": "Canva"
+ },
+ "com.pedidosya": {
+  "nombre": "PedidosYa"
+ },
+ "com.zzkko": {
+  "nombre": "SHEIN"
+ },
+ "us.zoom.videomeetings": {
+  "nombre": "Zoom"
+ },
+ "com.microsoft.teams": {
+  "nombre": "Teams"
+ },
+ "com.microsoft.office.outlook": {
+  "nombre": "Outlook"
+ },
+ "com.microsoft.office.officehubrow": {
+  "nombre": "Microsoft 365"
+ },
+ "com.google.android.apps.docs.editors.docs": {
+  "nombre": "Documentos de Google"
+ },
+ "com.google.android.apps.docs.editors.sheets": {
+  "nombre": "Hojas de cálculo"
+ },
+ "com.google.android.keep": {
+  "nombre": "Google Keep"
+ },
+ "com.google.android.apps.magazines": {
+  "nombre": "Google Noticias"
+ },
+ "com.google.android.apps.adm": {
+  "nombre": "Encontrar mi dispositivo"
+ },
+ "com.google.android.apps.subscriptions.red": {
+  "nombre": "Google One",
+  "nota": "Borrar la app no cancela el plan."
+ },
+ "com.google.android.music": {
+  "nombre": "Google Play Música",
+  "nota": "Servicio cerrado: ya no funciona.",
+  "nivel": "sugerida"
+ },
+ "com.google.earth": {
+  "nombre": "Google Earth"
+ },
+ "com.motorola.mobiledesktop": {
+  "nombre": "Smart Connect (Motorola)",
+  "nota": "Conecta el teléfono con PC o TV. Corre de fondo."
+ },
+ "com.sec.android.easyMover": {
+  "nombre": "Samsung Smart Switch",
+  "nota": "Sirve para pasar datos a un Samsung."
+ },
+ "com.tuya.smartlife": {
+  "nombre": "Smart Life",
+  "nota": "Controla dispositivos del hogar."
+ },
+ "com.glance.lockscreenM": {
+  "nombre": "Glance",
+  "nota": "Contenido y avisos en la pantalla de bloqueo.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.dti.motorola": {
+  "nombre": "Digital Turbine",
+  "nota": "Instala y promociona apps. Corre de fondo.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.motorola.smartfeed": {
+  "nombre": "Smart Feed (Motorola)",
+  "nota": "Noticias junto a la pantalla de inicio.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.facebook.services": {
+  "nombre": "Facebook Services",
+  "nota": "Preinstalada. La app de Facebook funciona igual.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.facebook.appmanager": {
+  "nombre": "Facebook App Manager",
+  "nota": "Preinstalada. La app de Facebook funciona igual.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.facebook.system": {
+  "nombre": "Facebook App Installer",
+  "nota": "Preinstalada. La app de Facebook funciona igual.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.verizon.mips.services": {
+  "nombre": "Servicios de Verizon",
+  "nota": "Solo sirve con la operadora Verizon (EE. UU.).",
+  "fabrica": true
+ },
+ "com.motorola.demo": {
+  "nombre": "Modo demo de tienda (Motorola)",
+  "nota": "Para exhibición en locales.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.motorola.ccc.notification": {
+  "nombre": "Avisos de Motorola",
+  "nota": "Novedades y promociones.",
+  "nivel": "sugerida",
+  "fabrica": true
+ },
+ "com.motorola.genie": {
+  "nombre": "Ayuda de Motorola",
+  "nota": "Asistencia del fabricante.",
+  "fabrica": true
+ },
+ "com.motorola.motocare": {
+  "nombre": "Moto Care",
+  "nota": "Garantía y servicios.",
+  "fabrica": true
+ },
+ "com.motorola.gamemode": {
+  "nombre": "Moto Gametime",
+  "nota": "Modo juego.",
+  "fabrica": true
+ },
+ "com.motorola.aiservices": {
+  "nombre": "Servicios de IA de Motorola",
+  "nota": "Alguna función Moto AI puede dejar de andar.",
+  "fabrica": true
+ },
+ "com.motorola.spaces": {
+  "nombre": "Espacios (Motorola)",
+  "nota": "No sacar si usa perfiles o el espacio para chicos.",
+  "nivel": "cuidado",
+  "fabrica": true
+ },
+ "com.motorola.timeweatherwidget": {
+  "nombre": "Reloj y clima (Motorola)",
+  "nota": "Desaparece el reloj del inicio.",
+  "fabrica": true
+ },
+ "com.motorola.audiorecorder": {
+  "nombre": "Grabadora (Motorola)",
+  "nota": "Exportar antes las grabaciones.",
+  "nivel": "cuidado",
+  "fabrica": true
+ },
+ "com.google.android.videos": {
+  "nombre": "Google TV",
+  "fabrica": true
+ },
+ "com.google.android.apps.tachyon": {
+  "nombre": "Google Meet",
+  "nota": "Videollamadas.",
+  "fabrica": true
+ },
+ "com.google.android.apps.chromecast.app": {
+  "nombre": "Google Home",
+  "nota": "No sacar si usa Chromecast o parlantes Google.",
+  "fabrica": true
+ },
+ "com.google.android.apps.youtube.music": {
+  "nombre": "YouTube Music",
+  "nota": "Las descargas se pierden.",
+  "fabrica": true
+ },
+ "com.google.android.projection.gearhead": {
+  "nombre": "Android Auto",
+  "nota": "No sacar si conecta el teléfono al auto.",
+  "nivel": "cuidado",
+  "fabrica": true
+ }
+}
